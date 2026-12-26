@@ -39,8 +39,8 @@ export const projects = [
         'Fotografía de la consulta, tipografía clara y un acento turquesa construyen una identidad reconocible. La navegación conecta servicios, equipo y contacto.',
       ],
     ],
-    stack: ['Astro', 'HTML', 'CSS', 'JavaScript'],
-    stackNote: 'Web estática construida con Astro, HTML, CSS y JavaScript.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    stackNote: '',
     result:
       'Una web publicada para un negocio real, con información de sus servicios y canales de contacto accesibles desde la navegación.',
     galleryCaption:
@@ -77,8 +77,8 @@ export const projects = [
         'Los tonos cálidos, la fotografía y la combinación tipográfica diferencian esta web y acompañan su contenido de bienestar.',
       ],
     ],
-    stack: ['Astro', 'HTML', 'CSS', 'JavaScript'],
-    stackNote: 'Astro como base de una web estática, con estilos e interacciones en CSS y JavaScript.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    stackNote: '',
     result:
       'Una web comercial publicada que reúne presentación, carta de servicios y vías de contacto en una misma experiencia.',
     galleryCaption:
@@ -119,17 +119,7 @@ export const projects = [
         'MySQL relaciona usuarios, viajes y días. Se cachean respuestas de Gemini y búsquedas de imágenes de Unsplash; el entorno Docker incluye MySQL y Redis.',
       ],
     ],
-    stack: [
-      'Vue 3',
-      'Laravel 12',
-      'PHP',
-      'Inertia.js',
-      'Breeze',
-      'MySQL',
-      'Tailwind CSS',
-      'Gemini API',
-      'Redis',
-    ],
+    stack: ['Vue 3', 'Laravel', 'PHP', 'Inertia.js', 'MySQL', 'Gemini API', 'Redis'],
     stackNote: '',
     result:
       'Una aplicación de proyecto final con autenticación, creación y gestión de itinerarios, administración y exportación. El código está disponible en GitHub.',

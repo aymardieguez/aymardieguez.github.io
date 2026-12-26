@@ -103,14 +103,14 @@ for (const width of [320, 390, 768, 1024, 1280, 1600, 1920]) {
 
 test('All technology icons are rendered', async ({ page }) => {
   await page.goto('/#habilidades');
-  await expect(page.locator('.skill-row li')).toHaveCount(30);
+  await expect(page.locator('.skill-row li')).toHaveCount(8);
   await expect
     .poll(() =>
       page
         .locator('.skill-row use')
         .evaluateAll((nodes) => nodes.filter((n) => n.getBBox().width > 0).length),
     )
-    .toBe(30);
+    .toBe(8);
 });
 test('Reduced motion keeps a static poster', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

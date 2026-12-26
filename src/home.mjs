@@ -14,13 +14,13 @@ function work() {
       jose,
       'Web de osteopatía',
       'Organicé la web de una consulta de Viveiro en torno a sus tratamientos, con una página para cada uno y acceso directo a la reserva.',
-      'Astro · JavaScript · CSS',
+      'HTML · CSS · JavaScript',
     ],
     [
       nereida,
       'Web de quiromasaje',
       'Diseñé un recorrido para comparar masajes, consultar sus detalles y escribir a Nereida por WhatsApp desde el móvil.',
-      'Astro · JavaScript · CSS',
+      'HTML · CSS · JavaScript',
     ],
   ];
   return `<section id="proyectos" class="work shell section-space"><div class="section-heading"><div><p class="eyebrow"><span>01 /</span> Código y diseño</p><h2>Proyectos destacados</h2></div>${link(profile.github, 'Más en GitHub')}</div>
@@ -32,58 +32,21 @@ function about() {
 }
 const groups = [
   [
-    'Lenguajes',
+    'Ciclo de DAW',
     [
-      ['Python', 'python'],
       ['Java', 'openjdk'],
       ['JavaScript', 'javascript'],
       ['PHP', 'php'],
-      ['HTML', 'html5'],
-      ['CSS', 'css3'],
+      ['SQL', 'sql'],
     ],
   ],
   [
-    'Frontend',
+    'Proyecto VIAJA',
     [
       ['Vue.js', 'vuedotjs'],
-      ['Astro', 'astro'],
-      ['Tailwind CSS', 'tailwindcss'],
-      ['Inertia.js', 'inertia'],
-      ['Chart.js', 'chartdotjs'],
-      ['Axios', 'axios'],
-    ],
-  ],
-  [
-    'Backend y datos',
-    [
       ['Laravel', 'laravel'],
-      ['Breeze', 'breeze'],
-      ['SQL', 'sql'],
-      ['Transact-SQL', 'tsql'],
       ['MySQL', 'mysql'],
-      ['Redis', 'redis'],
-    ],
-  ],
-  [
-    'APIs y herramientas',
-    [
       ['Gemini API', 'googlegemini'],
-      ['Unsplash API', 'unsplash'],
-      ['Vite', 'vite'],
-      ['npm', 'npm'],
-      ['Composer', 'composer'],
-      ['XAMPP', 'xampp'],
-    ],
-  ],
-  [
-    'Entorno',
-    [
-      ['Git', 'git'],
-      ['GitHub', 'github'],
-      ['Docker', 'docker'],
-      ['Laravel Sail', 'sail'],
-      ['Linux', 'linux'],
-      ['WSL 2', 'wsl'],
     ],
   ],
 ];
@@ -97,12 +60,12 @@ export function home() {
   <div class="hero-actions">${link('#proyectos', 'Ver proyectos', 'button primary')}${socials()}</div></div>
   <div class="sculpture"><picture><source media="(max-width: 600px)" srcset="/assets/knot-small.webp"><img src="/assets/knot.webp" srcset="/assets/knot-small.webp 600w, /assets/knot.webp 1000w" sizes="(max-width:760px) 68vw, (max-width:1450px) 36vw, 525px" alt="Nudo tridimensional violeta" width="1000" height="968" fetchpriority="high"></picture><canvas aria-hidden="true" hidden></canvas></div></section>
   <a class="tools shell" href="#habilidades" aria-label="Ver todas las tecnologías">${[
-    ['Python', 'python'],
+    ['Java', 'openjdk'],
     ['JavaScript', 'javascript'],
     ['Vue.js', 'vuedotjs'],
     ['Laravel', 'laravel'],
     ['MySQL', 'mysql'],
-    ['Docker', 'docker'],
+    ['PHP', 'php'],
   ]
     .map(([label, id]) => `<span>${icon(id)}${label}</span>`)
     .join('')}</a>

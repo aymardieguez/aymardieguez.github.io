@@ -19,17 +19,9 @@ const pages = await htmlFiles(root);
 
 test('The profile lists development tools without a form', async () => {
   const page = await readFile(resolve(root, 'index.html'), 'utf8');
-  for (const name of [
-    'Java',
-    'Python',
-    'Redis',
-    'Laravel Sail',
-    'WSL 2',
-    'Inertia.js',
-    'Unsplash API',
-    'Gemini API',
-  ])
+  for (const name of ['Java', 'JavaScript', 'PHP', 'SQL', 'Vue.js', 'Laravel', 'MySQL', 'Gemini API'])
     assert.ok(page.includes('>' + name + '</li>'));
+  for (const path of pages) assert.doesNotMatch(await readFile(path, 'utf8'), /\b(Astro|Axios)\b/i);
   assert.doesNotMatch(page, /<form|Girar figura|Hablamos/);
 });
 test('All icon IDs are unique', async () => {
