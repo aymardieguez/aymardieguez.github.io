@@ -19,7 +19,7 @@ HTML semántico, CSS y JavaScript nativo. Node.js genera las páginas desde mód
 
 Se conserva la arquitectura estática del portfolio anterior. No hace falta hidratar una aplicación para mostrar contenido editorial. Se elimina Tailwind en el navegador, la carga remota de fuentes y las dependencias versionadas en Git. Las capturas originales se conservan; la web sirve versiones WebP con tamaños adaptativos.
 
-El contenido está separado de las plantillas para facilitar una futura edición inglesa escrita y revisada. Actualmente solo se publica español. El diagrama del hero explica interfaz, lógica y datos, y enlaza con proyectos que demuestran cada capacidad.
+El contenido está separado de las plantillas para facilitar una futura edición inglesa escrita y revisada. Actualmente solo se publica español. La portada utiliza un render local en WebP y logotipos de [Simple Icons](https://simpleicons.org/). El diagrama de servicios explica interfaz, lógica y datos, y enlaza con proyectos que demuestran cada capacidad.
 
 ## Desarrollo
 

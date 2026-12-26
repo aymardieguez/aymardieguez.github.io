@@ -85,7 +85,7 @@ test('Reduced motion and no-JS preserve access to content and contact', async ({
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Escribir un correo' })).toHaveAttribute('href', /^mailto:/);
-  await expect(page.getByRole('heading', { name: 'Menos promesas. Más producto.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Proyectos destacados' })).toBeVisible();
   await context.close();
 });
 

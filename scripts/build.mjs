@@ -98,7 +98,7 @@ for (const path of [
 ])
   await copyTree(path, `dist/${path}`);
 await mkdir('dist/assets', { recursive: true });
-for (const path of ['projects', 'site.mjs', 'contact.mjs', 'social.jpg'])
+for (const path of ['projects', 'site.mjs', 'contact.mjs', 'social.jpg', 'knot.webp', 'knot-small.webp'])
   await copyTree(`assets/${path}`, `dist/assets/${path}`);
 console.log(
   `Built ${pages.length} static pages. Root supports existing Pages publishing; dist contains only production assets.`,

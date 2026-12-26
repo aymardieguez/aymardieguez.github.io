@@ -29,14 +29,14 @@ export function projectImage(project, { eager = false, sizes = '(max-width: 760p
 function header() {
   return `<a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header"><div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Aymar Salgado, inicio"><span class="brand-mark" aria-hidden="true">a<span>·</span></span><span>Aymar Salgado<span class="brand-sub">Desarrollador de software</span></span></a>
+    <a class="brand" href="/" aria-label="Aymar Salgado, inicio"><span class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" fill="none"><path fill="#ac90ff" d="M0 33 16 3h7L7 33zm14 0L30 3h7L21 33z"/><path fill="#fff" d="m30 23 5-9 7 19h-8z"/></svg></span><span>Aymar Salgado</span></a>
     <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menú <span class="menu-icon" aria-hidden="true"></span></button>
-    <nav id="navigation" aria-label="Principal"><a href="/#proyectos">Trabajo</a><a href="/#servicios">Servicios</a><a href="/#sobre-mi">Sobre mí</a>${link('/#contacto', 'Hablemos', 'nav-cta')}</nav>
+    <nav id="navigation" aria-label="Principal"><a href="/#proyectos">Proyectos</a><a href="/#servicios">Servicios</a><a href="/#sobre-mi">Sobre mí</a>${link('/#contacto', 'Hablemos', 'nav-cta')}</nav>
   </div></header>`;
 }
 
 function footer() {
-  return `<footer class="site-footer shell"><a class="footer-name" href="/">Aymar Salgado Dieguez</a><span>Software con propósito.</span><div>${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}<a href="/privacidad/">Privacidad</a></div></footer>`;
+  return `<footer class="site-footer shell"><a class="footer-name" href="/">Aymar Salgado Dieguez</a><span>A Coruña · Galicia</span><div>${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}<a href="/privacidad/">Privacidad</a></div></footer>`;
 }
 
 export function layout({
@@ -98,7 +98,7 @@ export function layout({
       : person);
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="theme-color" content="#f4f3ec">
+<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="theme-color" content="#09090e">
 <link rel="canonical" href="${url}"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/style.css?v=${cssVersion}">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Aymar Salgado"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${profile.url}${image}"><meta property="og:image:alt" content="${escapeHtml(title)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(description)}"><meta name="twitter:image" content="${profile.url}${image}">
