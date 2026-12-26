@@ -10,7 +10,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1600, 1920]) {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     expect(overflow).toBe(false);
-    for (const section of ['#proyectos', '#sobre-mi', '#contacto']) {
+    for (const section of ['#proyectos', '#habilidades', '#sobre-mi', '#contacto']) {
       await page.locator(section).scrollIntoViewIfNeeded();
     }
     const images = await page
@@ -40,26 +40,18 @@ for (const slug of ['jose-vale', 'nereida', 'viaja']) {
   });
 }
 
-test('Contact creates a reviewable draft and supports editing without sending requests', async ({ page }) => {
-  await page.goto('/#contacto');
-  await page.getByLabel('¿Cómo te llamas?').fill('María');
-  await page
-    .getByLabel('Mensaje', { exact: true })
-    .fill('Necesito una aplicación para organizar mi negocio & equipo.');
-  await page.getByRole('button', { name: 'Preparar mensaje' }).click();
-  await expect(page.getByRole('heading', { name: 'Tu mensaje está listo.' })).toBeFocused();
-  await expect(page.getByLabel('Mensaje preparado')).toHaveValue(/negocio & equipo/);
-  const href = await page.getByRole('link', { name: 'Usar mi aplicación de correo' }).getAttribute('href');
-  expect(new URL(href).searchParams.get('body')).toContain('negocio & equipo');
-  const gmail = new URL(await page.getByRole('link', { name: 'Abrir en Gmail' }).getAttribute('href'));
-  expect(gmail.searchParams.get('body')).toBe(await page.getByLabel('Mensaje preparado').inputValue());
-  await expect(page.getByRole('link', { name: 'Abrir en Gmail' })).toHaveAttribute('target', '_blank');
-  await page.getByRole('button', { name: 'Editar mensaje' }).click();
-  await expect(page.getByLabel('Mensaje', { exact: true })).toBeFocused();
-  await expect(page.getByLabel('¿Cómo te llamas?')).toHaveValue('María');
+test('Contact uses only direct links', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('form,.orbit-controls')).toHaveCount(0);
+  for (const area of ['.hero-actions', '.site-footer']) {
+    const links = page.locator(area + ' a.social');
+    await expect(links).toHaveCount(3);
+    await expect(links.nth(0)).toHaveAttribute('href', 'mailto:salgadodieguezaymar@gmail.com');
+    await expect(links.nth(1)).toHaveAttribute('href', /linkedin.com\/in\/aymar-salgado-dieguez/);
+    await expect(links.nth(2)).toHaveAttribute('href', 'https://github.com/aymardieguez');
+  }
 });
-
-test('Mobile menu closes with Escape and the sculpture works by keyboard', async ({ page }) => {
+test('Mobile menu closes with Escape and the sculpture starts automatically', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const menu = page.getByRole('button', { name: 'Menú' });
@@ -68,13 +60,8 @@ test('Mobile menu closes with Escape and the sculpture works by keyboard', async
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(menu).toBeFocused();
-  const spin = page.getByRole('button', { name: 'Girar figura' });
-  await spin.focus();
-  await page.keyboard.press('Enter');
-  const pause = page.getByRole('button', { name: 'Pausar animación' });
-  await pause.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Reanudar animación' })).toBeVisible();
+  await expect(page.locator('canvas')).toBeVisible();
+  await expect(page.locator('.sculpture button')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('canvas')).toBeHidden();
   await expect(page.locator('.sculpture picture')).toHaveCSS('opacity', '1');
@@ -89,7 +76,9 @@ test('Reduced motion and no-JS preserve access to content and contact', async ({
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Escribir un correo' })).toHaveAttribute('href', /^mailto:/);
+  await expect(
+    page.locator('.hero-actions').getByRole('link', { name: 'Escribir un correo' }),
+  ).toHaveAttribute('href', /^mailto:/);
   await expect(page.getByRole('heading', { name: 'Proyectos destacados' })).toBeVisible();
   await context.close();
 });
@@ -112,54 +101,23 @@ for (const width of [320, 390, 768, 1024, 1280, 1600, 1920]) {
   });
 }
 
-test('Contact offers manual copying when clipboard access is unavailable', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(window.navigator, 'clipboard', {
-      value: { writeText: () => Promise.reject(new Error('Clipboard unavailable')) },
-    });
-  });
-  await page.goto('/#contacto');
-  await page.getByRole('button', { name: 'Copiar dirección', exact: true }).click();
-  await expect(page.locator('#email-copy-status')).toContainText('Selecciona Copiar');
-  await page.getByLabel('¿Cómo te llamas?').fill('María');
-  await page.getByLabel('Mensaje', { exact: true }).fill('Necesito una web para mi negocio.');
-  await page.getByRole('button', { name: 'Preparar mensaje' }).click();
-  await page.getByRole('button', { name: 'Copiar mensaje', exact: true }).click();
-  await expect(page.locator('#draft-status')).toContainText('Selecciona Copiar');
-  const preview = page.getByLabel('Mensaje preparado');
-  await expect(preview).toBeFocused();
-  expect(await preview.evaluate((input) => input.selectionEnd - input.selectionStart)).toBe(
-    (await preview.inputValue()).length,
-  );
-  expect(
-    (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations,
-  ).toEqual([]);
+test('All technology icons are rendered', async ({ page }) => {
+  await page.goto('/#habilidades');
+  await expect(page.locator('.skill-row li')).toHaveCount(30);
+  await expect
+    .poll(() =>
+      page
+        .locator('.skill-row use')
+        .evaluateAll((nodes) => nodes.filter((n) => n.getBBox().width > 0).length),
+    )
+    .toBe(30);
 });
-
-test('Contact copies the message and recipient without sending a request', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(window.navigator, 'clipboard', {
-      value: {
-        writeText: async (value) => {
-          window.copiedContactText = value;
-        },
-      },
-    });
-  });
-  await page.goto('/#contacto');
-  await page.getByRole('button', { name: 'Copiar dirección', exact: true }).click();
-  await expect(page.locator('#email-copy-status')).toHaveText('Dirección copiada.');
-  expect(await page.evaluate(() => window.copiedContactText)).toBe('salgadodieguezaymar@gmail.com');
-  await page.getByLabel('¿Cómo te llamas?').fill('María');
-  await page.getByLabel('Mensaje', { exact: true }).fill('Necesito una web para mi negocio.');
-  await page.getByRole('button', { name: 'Preparar mensaje' }).click();
-  await page.getByRole('button', { name: 'Copiar mensaje', exact: true }).click();
-  await expect(page.locator('#draft-status')).toContainText('Mensaje copiado');
-  expect(await page.evaluate(() => window.copiedContactText)).toBe(
-    await page.getByLabel('Mensaje preparado').inputValue(),
-  );
+test('Reduced motion keeps a static poster', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.sculpture canvas')).toBeHidden();
+  await expect(page.locator('.sculpture img')).toBeVisible();
 });
-
 for (const width of [390, 1280]) {
   test(`Scroll reveals run once and release transforms at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -176,7 +134,7 @@ for (const width of [390, 1280]) {
     await expect(heading).toHaveAttribute('data-animation-runs', '1');
     await expect(heading).not.toHaveClass(/motion-pending|motion-enter/);
     await expect(heading).toHaveCSS('transform', 'none');
-    await page.locator('#contacto h2').scrollIntoViewIfNeeded();
+    await page.locator('#contacto').scrollIntoViewIfNeeded();
     await heading.scrollIntoViewIfNeeded();
     await expect(heading).toHaveAttribute('data-animation-runs', '1');
     await page.emulateMedia({ reducedMotion: 'reduce' });

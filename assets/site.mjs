@@ -1,5 +1,3 @@
-import { createDraft } from './contact.mjs';
-
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 menu.hidden = false;
@@ -26,80 +24,13 @@ document.addEventListener('click', (event) => {
   if (!event.target.closest('.site-header')) closeMenu();
 });
 
-const form = document.querySelector('#project-form');
-if (form) {
-  form.hidden = false;
-  const result = document.querySelector('#draft-result');
-  const message = form.elements.message;
-  const name = form.elements.name;
-  [message, name].forEach((input) => input.addEventListener('input', () => input.setCustomValidity('')));
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!name.value.trim()) {
-      name.setCustomValidity('Escribe tu nombre.');
-      name.reportValidity();
-      return;
-    }
-    if (message.value.trim().length < 15) {
-      message.setCustomValidity('Añade al menos 15 caracteres para explicar tu idea.');
-      message.reportValidity();
-      return;
-    }
-    const email = document.querySelector('.contact-email').getAttribute('href').replace('mailto:', '');
-    const draft = createDraft(Object.fromEntries(new FormData(form)), email);
-    document.querySelector('#draft-email').href = draft.mailto;
-    document.querySelector('#draft-gmail').href = draft.gmail;
-    document.querySelector('#draft-subject').textContent = draft.subject;
-    document.querySelector('#draft-preview').value = draft.body;
-    document.querySelector('#draft-status').textContent = '';
-    form.hidden = true;
-    result.hidden = false;
-    document.querySelector('#draft-heading').focus();
-  });
-  document.querySelector('#edit-brief').addEventListener('click', () => {
-    result.hidden = true;
-    form.hidden = false;
-    message.focus();
-  });
-  document.querySelector('#copy-draft').addEventListener('click', async () => {
-    const preview = document.querySelector('#draft-preview');
-    const status = document.querySelector('#draft-status');
-    try {
-      await window.navigator.clipboard.writeText(preview.value);
-      status.textContent = 'Mensaje copiado. Pégalo en tu correo y envíalo cuando quieras.';
-    } catch {
-      preview.focus();
-      preview.select();
-      status.textContent = 'Selecciona Copiar en tu dispositivo o pulsa Ctrl+C (⌘C en Mac).';
-    }
-  });
-  const copyEmail = document.querySelector('#copy-email');
-  copyEmail.hidden = false;
-  copyEmail.addEventListener('click', async () => {
-    const emailLink = document.querySelector('.contact-email');
-    const emailText = emailLink.querySelector('span');
-    const status = document.querySelector('#email-copy-status');
-    try {
-      await window.navigator.clipboard.writeText(emailText.textContent);
-      status.textContent = 'Dirección copiada.';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(emailText);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = 'Selecciona Copiar en tu dispositivo o pulsa Ctrl+C (⌘C en Mac).';
-    }
-  });
-}
-
 // Content is always readable. Prepare only elements below the initial viewport,
 // then animate once without scroll listeners or permanent compositor layers.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   const targets = [
     ...document.querySelectorAll(
-      '.section-heading h2, .project-caption, .about h2, .experience article, .stack dl > div, .contact h2, .contact-brief, .case-prose h2, .tools span',
+      '.section-heading h2, .project-caption, .about h2, .experience article, .skill-row, .case-prose h2, .tools span',
     ),
   ];
   const pending = targets.filter((element) => element.getBoundingClientRect().top >= window.innerHeight);
@@ -130,7 +61,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
 const canvas = document.querySelector('.sculpture canvas');
 if (canvas) {
   const start = () =>
-    import('./knot.mjs')
+    import('./knot.mjs?v=2')
       .then(({ mount }) => mount(canvas, reducedMotion))
       .catch(() => {
         canvas.hidden = true;

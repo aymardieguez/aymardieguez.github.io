@@ -10,7 +10,7 @@ Portfolio de desarrollo web y software, orientado a presentar trabajo real y fac
 
 - Presentación, proyectos, formación y experiencia profesional.
 - Casos de estudio de José Vale, Nereida Soria y VIAJA, con capturas reales.
-- Asistente de contacto que prepara un correo para revisar y enviar desde Gmail o la aplicación del visitante, con vista previa y copia manual como alternativa.
+- Enlaces directos al correo, LinkedIn y GitHub.
 - Páginas estáticas con metadata propia, datos estructurados, sitemap, robots y 404.
 
 ## Tecnología y decisiones
@@ -19,7 +19,7 @@ HTML semántico, CSS y JavaScript nativo. Node.js genera las páginas desde mód
 
 Se conserva la arquitectura estática del portfolio anterior. No hace falta hidratar una aplicación para mostrar contenido editorial. Se elimina Tailwind en el navegador, la carga remota de fuentes y las dependencias versionadas en Git. Las capturas originales se conservan; la web sirve versiones WebP con tamaños adaptativos.
 
-El contenido está separado de las plantillas para facilitar una futura edición inglesa escrita y revisada. Actualmente solo se publica español. La portada utiliza un render local en WebP y logotipos de [Simple Icons](https://simpleicons.org/). El nudo 3D de WebGL se puede girar y pausar. Se usa una imagen estática cuando se solicita movimiento reducido.
+El contenido está separado de las plantillas para facilitar una futura edición inglesa escrita y revisada. Actualmente solo se publica español. La portada utiliza un render local en WebP y logotipos de [Simple Icons](https://simpleicons.org/). El nudo 3D gira automáticamente con WebGL y muestra una imagen estática cuando se solicita movimiento reducido.
 
 ## Desarrollo
 
@@ -78,6 +78,6 @@ Las rutas asumen el dominio raíz `https://aymardieguez.github.io`, no un subdir
 
 ## Contacto y datos
 
-No hay backend, claves, analítica ni envío silencioso. El formulario prepara una vista previa, enlaces `mailto:` y Gmail, y permite copiar el mensaje y la dirección. Si el portapapeles no está disponible, selecciona el texto para copiarlo manualmente. El visitante revisa y envía el correo desde su cuenta. No se almacenan entradas en cookies ni localStorage. Los canales de contacto proceden del portfolio original.
+El contacto se realiza mediante enlaces directos. El portfolio no recoge mensajes ni almacena datos de contacto.
 
 Consulta [la auditoría y las fuentes](docs/audit.md) y [el estado de validación](docs/validation.md) para distinguir lo comprobado de lo pendiente.

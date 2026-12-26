@@ -101,7 +101,7 @@ await mkdir('dist/assets', { recursive: true });
 for (const path of [
   'projects',
   'site.mjs',
-  'contact.mjs',
+  'icons.svg',
   'social.jpg',
   'knot.webp',
   'knot-small.webp',

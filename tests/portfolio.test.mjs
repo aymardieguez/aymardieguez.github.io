@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
-import { createDraft } from '../assets/contact.mjs';
+
 import { escapeHtml } from '../src/components.mjs';
 
 const root = resolve('dist');
@@ -17,31 +17,27 @@ async function htmlFiles(directory) {
 }
 const pages = await htmlFiles(root);
 
-test('Contact keeps accented text and reserved characters in the message, not URL parameters', () => {
-  const message = 'Quiero una aplicación de diseño & datos. ¿Hablamos? #idea + equipo';
-  const draft = createDraft({ name: 'María', kind: 'Aplicación web', message }, 'owner@example.com');
-  for (const href of [draft.mailto, draft.gmail]) {
-    const url = new URL(href);
-    assert.ok(url.searchParams.get('body').includes(message));
-    assert.ok(url.searchParams.get('body').includes('María'));
-    assert.equal(url.hash, '');
-    assert.equal(url.searchParams.has('bcc'), false);
-  }
-  assert.equal(new URL(draft.gmail).searchParams.get('to'), 'owner@example.com');
+test('The profile lists development tools without a form', async () => {
+  const page = await readFile(resolve(root, 'index.html'), 'utf8');
+  for (const name of [
+    'Java',
+    'Python',
+    'Redis',
+    'Laravel Sail',
+    'WSL 2',
+    'Inertia.js',
+    'Unsplash API',
+    'Gemini API',
+  ])
+    assert.ok(page.includes('>' + name + '</li>'));
+  assert.doesNotMatch(page, /<form|Girar figura|Hablamos/);
 });
-
-test('Contact rejects blank and excessive input', () => {
-  const valid = { name: 'Ana', kind: 'Web profesional', message: 'Necesito una web para mi negocio.' };
-  for (const value of [
-    { ...valid, name: '   ' },
-    { ...valid, name: 'a'.repeat(81) },
-    { ...valid, message: '   ' },
-    { ...valid, message: 'x'.repeat(1501) },
-  ]) {
-    assert.throws(() => createDraft(value, 'owner@example.com'));
-  }
+test('All icon IDs are unique', async () => {
+  const ids = [...(await readFile(resolve(root, 'assets/icons.svg'), 'utf8')).matchAll(/id="(.*?)"/g)].map(
+    (m) => m[1],
+  );
+  assert.equal(ids.length, new Set(ids).size);
 });
-
 test('HTML helper escapes text and attribute delimiters', () => {
   assert.equal(
     escapeHtml('<img src="x" onerror=\'x\'>&'),
@@ -104,9 +100,7 @@ test('Production has no external runtime scripts and stays within transfer budge
     assert.ok(Buffer.byteLength(html) < 45000);
   }
   const jsBytes =
-    (await stat(resolve(root, 'assets/knot.mjs'))).size +
-    (await stat(resolve(root, 'assets/site.mjs'))).size +
-    (await stat(resolve(root, 'assets/contact.mjs'))).size;
+    (await stat(resolve(root, 'assets/knot.mjs'))).size + (await stat(resolve(root, 'assets/site.mjs'))).size;
   assert.ok(jsBytes < 14000, 'JavaScript budget: 14 KB uncompressed');
   assert.ok((await stat(resolve(root, 'css/style.css'))).size < 50000, 'CSS budget: 50 KB');
   for (const image of await readdir(resolve(root, 'assets/projects')))

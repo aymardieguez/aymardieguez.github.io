@@ -26,17 +26,31 @@ export function projectImage(project, { eager = false, sizes = '(max-width: 760p
   return `<img src="/assets/projects/${project.slug}-1440.webp" srcset="/assets/projects/${project.slug}-720.webp 720w, /assets/projects/${project.slug}-1440.webp 1440w" sizes="${sizes}" width="1440" height="${project.slug === 'viaja' ? 701 : project.slug === 'jose-vale' ? 713 : 717}" alt="${escapeHtml(project.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
+export const icon = (id) =>
+  `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/icons.svg#${id}"/></svg>`;
+export function socials() {
+  return [
+    ['email', 'Escribir un correo', 'mailto:' + profile.email],
+    ['linkedin', 'LinkedIn', profile.linkedin],
+    ['github', 'GitHub', profile.github],
+  ]
+    .map(
+      ([id, label, href]) =>
+        `<a class="social" aria-label="${label}" title="${label}" href="${href}">${icon(id)}</a>`,
+    )
+    .join('');
+}
 function header() {
   return `<a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header"><div class="shell header-inner">
     <a class="brand" href="/" aria-label="Aymar Salgado, inicio"><span class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" fill="none"><path fill="#ac90ff" d="M0 33 16 3h7L7 33zm14 0L30 3h7L21 33z"/><path fill="#fff" d="m30 23 5-9 7 19h-8z"/></svg></span><span>Aymar Salgado</span></a>
     <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menú <span class="menu-icon" aria-hidden="true"></span></button>
-    <nav id="navigation" aria-label="Principal"><a href="/#proyectos">Proyectos</a><a href="/#sobre-mi">Sobre mí</a>${link('/#contacto', 'Contacto', 'nav-cta')}</nav>
+    <nav id="navigation" aria-label="Principal"><a href="/#proyectos">Proyectos</a><a href="/#habilidades">Tecnologías</a><a href="/#sobre-mi">Sobre mí</a>${link('mailto:' + profile.email, 'Contacto', 'nav-cta')}</nav>
   </div></header>`;
 }
 
 function footer() {
-  return `<footer class="site-footer shell"><a class="footer-name" href="/">Aymar Salgado Dieguez</a><a href="#contenido">Volver arriba ↑</a><div>${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}<a href="/privacidad/">Privacidad</a></div></footer>`;
+  return `<footer id="contacto" class="site-footer shell"><a href="mailto:${profile.email}">${profile.email}</a><div>${socials()}</div><a href="/privacidad/">Privacidad</a><a href="#contenido">Volver arriba ↑</a></footer>`;
 }
 
 export function layout({

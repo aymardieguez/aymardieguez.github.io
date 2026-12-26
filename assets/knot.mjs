@@ -1,6 +1,7 @@
 // Sweep a tube around a trefoil, using the tangent to build each local frame.
 const vertex = `#version 300 es
 uniform vec3 angle;
+uniform float clock;
 out vec3 normal;
 out float phase;
 vec3 curve(float t) {
@@ -23,11 +24,12 @@ void main(){
  vec3 n=cos(a)*u+sin(a)*cross(tangent,u);
  normal=spin(n);
  phase=t;
- vec3 p=spin(curve(t)+.59*n);
+ vec3 p=spin(curve(t)+(.59+.046*sin(3.*t-1.65*clock))*n);
  gl_Position=vec4((p.xy+vec2(.17,.14))*vec2(.256,-.256),-p.z*.22,1);
 }`;
 const fragment = `#version 300 es
 precision highp float;
+uniform float clock;
 in vec3 normal;
 in float phase;
 out vec4 color;
@@ -44,26 +46,19 @@ void main(){
  c+=vec3(.78,.74,.9)*light(y-.62,.06);
  c+=vec3(.34,.21,.7)*light(r.x+.84,.13);
  c+=vec3(.42,.3,.67)*pow(1.-abs(n.z),3.);
+ float glint=pow(.5+.5*cos(phase*3.-clock*1.65),16.);
+ c+=vec3(.21,.32,.49)*glint*(.26+light(y-.08,.21));
  color=vec4(c*(.85+.023*sin(phase*166.))*(1.17-.8*gl_FragCoord.z),1);
 }`;
 
 export function mount(canvas, reduce) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
   const box = canvas.parentElement;
-  const controls = box.querySelector('.orbit-controls');
-  const play = box.querySelector('.play');
   let visible = false,
-    paused = false,
     frame = 0,
     last = 0,
     time = 0,
-    x = 0,
-    y = 0,
-    rx = 0,
-    ry = 0,
-    drag;
-  let render,
-    scrollAngle = 0;
+    render;
   if (gl) {
     const program = gl.createProgram();
     for (const [type, source] of [
@@ -80,8 +75,10 @@ export function mount(canvas, reduce) {
       gl.useProgram(program);
       gl.enable(gl.DEPTH_TEST);
       const angle = gl.getUniformLocation(program, 'angle');
+      const clock = gl.getUniformLocation(program, 'clock');
       render = (a, b, c) => {
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniform1f(clock, time);
         gl.uniform3f(angle, a, b, c);
         gl.drawArrays(gl.TRIANGLES, 0, 256 * 32 * 6);
       };
@@ -91,27 +88,24 @@ export function mount(canvas, reduce) {
     frame = 0;
     if (!visible || document.hidden || reduce.matches) return;
     if (now - last > 30) {
-      if (!paused && !drag) time += Math.min(now - last, 50) * 0.001;
+      time += Math.min(now - last, 50) * 0.001;
       last = now;
-      rx += (x - rx) * 0.11;
-      ry += (y - ry) * 0.11;
-      if (!paused) scrollAngle = (1.6 * window.scrollY) / window.innerHeight;
-      const a = rx + 0.58 * Math.sin(time * 0.49),
-        b = ry + 0.38 * Math.sin(time * 0.82),
-        c = time * 0.19 + scrollAngle;
+      const a = 0.78 * Math.sin(time * 0.57),
+        b = 0.44 * Math.sin(time * 0.86),
+        c = time * 0.36 + 0.16 * Math.sin(time * 0.94) + (1.4 * window.scrollY) / window.innerHeight;
       if (render) render(a, b, c);
       else
         box.querySelector('picture').style.transform =
           `perspective(900px) rotateY(${Math.sin(a) * 0.56}rad) rotateX(${Math.sin(b) * 0.5}rad) rotate(${c + a * 0.5}rad)`;
     }
-    if (!paused || Math.abs(x - rx) + Math.abs(y - ry) > 0.001) frame = window.requestAnimationFrame(tick);
+    frame = window.requestAnimationFrame(tick);
   }
   function wake() {
     if (!frame && visible && !reduce.matches && !document.hidden) frame = window.requestAnimationFrame(tick);
   }
   function sync() {
     const active = !reduce.matches;
-    controls.hidden = !active;
+
     canvas.hidden = !active;
     box.classList.toggle('live', active && !!render);
     if (!active) box.querySelector('picture').style.transform = '';
@@ -135,28 +129,5 @@ export function mount(canvas, reduce) {
   });
   document.addEventListener('visibilitychange', wake);
   reduce.addEventListener('change', sync);
-  canvas.onpointerdown = (e) => {
-    canvas.setPointerCapture(e.pointerId);
-    drag = [e.clientX, e.clientY, x, y];
-  };
-  canvas.onpointermove = (e) => {
-    if (!drag) return;
-    x = drag[2] + (e.clientX - drag[0]) * 0.014;
-    y = drag[3] + (e.clientY - drag[1]) * 0.014;
-    wake();
-  };
-  canvas.onlostpointercapture = () => {
-    drag = null;
-  };
-  box.querySelector('.spin').onclick = () => {
-    x += Math.PI * 2;
-    wake();
-  };
-  play.onclick = () => {
-    paused = !paused;
-    play.setAttribute('aria-label', paused ? 'Reanudar animación' : 'Pausar animación');
-    play.classList.toggle('paused', paused);
-    wake();
-  };
   sync();
 }
