@@ -19,9 +19,9 @@ const pages = [
   [
     'index.html',
     layout({
-      title: 'Desarrollo web y aplicaciones | Aymar Salgado',
+      title: 'Aymar Salgado | Desarrollo full stack e inteligencia artificial',
       description:
-        'Diseño y desarrollo web para negocios y profesionales. Aymar Salgado, graduado en DAW: webs adaptadas al móvil y aplicaciones a medida.',
+        'Portfolio de Aymar Salgado, desarrollador full stack y estudiante de Inteligencia Artificial en la Universidade da Coruña. Proyectos, código y trayectoria.',
       body: home(),
     }),
   ],
@@ -98,7 +98,15 @@ for (const path of [
 ])
   await copyTree(path, `dist/${path}`);
 await mkdir('dist/assets', { recursive: true });
-for (const path of ['projects', 'site.mjs', 'contact.mjs', 'social.jpg', 'knot.webp', 'knot-small.webp'])
+for (const path of [
+  'projects',
+  'site.mjs',
+  'contact.mjs',
+  'social.jpg',
+  'knot.webp',
+  'knot-small.webp',
+  'knot.mjs',
+])
   await copyTree(`assets/${path}`, `dist/assets/${path}`);
 console.log(
   `Built ${pages.length} static pages. Root supports existing Pages publishing; dist contains only production assets.`,

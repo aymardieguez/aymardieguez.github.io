@@ -31,12 +31,12 @@ function header() {
   <header class="site-header"><div class="shell header-inner">
     <a class="brand" href="/" aria-label="Aymar Salgado, inicio"><span class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" fill="none"><path fill="#ac90ff" d="M0 33 16 3h7L7 33zm14 0L30 3h7L21 33z"/><path fill="#fff" d="m30 23 5-9 7 19h-8z"/></svg></span><span>Aymar Salgado</span></a>
     <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menú <span class="menu-icon" aria-hidden="true"></span></button>
-    <nav id="navigation" aria-label="Principal"><a href="/#proyectos">Proyectos</a><a href="/#servicios">Servicios</a><a href="/#sobre-mi">Sobre mí</a>${link('/#contacto', 'Hablemos', 'nav-cta')}</nav>
+    <nav id="navigation" aria-label="Principal"><a href="/#proyectos">Proyectos</a><a href="/#sobre-mi">Sobre mí</a>${link('/#contacto', 'Contacto', 'nav-cta')}</nav>
   </div></header>`;
 }
 
 function footer() {
-  return `<footer class="site-footer shell"><a class="footer-name" href="/">Aymar Salgado Dieguez</a><span>A Coruña · Galicia</span><div>${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}<a href="/privacidad/">Privacidad</a></div></footer>`;
+  return `<footer class="site-footer shell"><a class="footer-name" href="/">Aymar Salgado Dieguez</a><a href="#contenido">Volver arriba ↑</a><div>${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}<a href="/privacidad/">Privacidad</a></div></footer>`;
 }
 
 export function layout({
@@ -82,16 +82,7 @@ export function layout({
               inLanguage: 'es',
               isPartOf: { '@id': `${profile.url}/#website` },
               about: { '@id': person['@id'] },
-              mainEntity: { '@id': `${profile.url}/#servicio-web` },
-            },
-            {
-              '@type': 'Service',
-              '@id': `${profile.url}/#servicio-web`,
-              name: 'Diseño y desarrollo web',
-              description,
-              serviceType: ['Diseño y desarrollo web', 'Aplicaciones web', 'Software a medida'],
-              url: `${profile.url}/#servicios`,
-              provider: { '@id': person['@id'] },
+              mainEntity: { '@id': person['@id'] },
             },
           ],
         }
@@ -105,8 +96,4 @@ export function layout({
 ${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
 <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script><script type="module" src="/assets/site.mjs?v=${scriptVersion}"></script>
 </head><body>${header()}<main id="contenido" tabindex="-1">${body}</main>${footer()}</body></html>\n`;
-}
-
-export function contactCta(title = '¿Necesitas algo parecido?') {
-  return `<section class="case-cta shell"><p class="eyebrow">El siguiente proyecto puede ser el tuyo</p><h2>${title}</h2><p>Cuéntame qué necesitas construir y veamos qué solución tiene sentido.</p>${link('/#contacto', 'Cuéntame tu proyecto', 'button primary')}</section>`;
 }

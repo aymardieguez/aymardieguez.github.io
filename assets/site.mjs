@@ -26,32 +26,6 @@ document.addEventListener('click', (event) => {
   if (!event.target.closest('.site-header')) closeMenu();
 });
 
-const blueprintControls = document.querySelector('.blueprint-controls');
-if (blueprintControls) blueprintControls.hidden = false;
-
-const modes = {
-  web: ['Una interfaz clara para que tu negocio se entienda.', 'José Vale', '/proyectos/jose-vale/'],
-  app: ['Interfaz, lógica y datos trabajando juntos.', 'VIAJA', '/proyectos/viaja/'],
-  api: [
-    'Servicios conectados para resolver una necesidad.',
-    'La integración de Gemini en VIAJA',
-    '/proyectos/viaja/#desarrollo',
-  ],
-};
-document.querySelectorAll('[data-layer]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const [description, name, href] = modes[button.dataset.layer];
-    document.querySelector('.blueprint').dataset.active = button.dataset.layer;
-    document
-      .querySelectorAll('[data-layer]')
-      .forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-    document.querySelector('#blueprint-description').textContent = description;
-    const projectLink = document.querySelector('#blueprint-project');
-    projectLink.querySelector('span').textContent = name;
-    projectLink.href = href;
-  });
-});
-
 const form = document.querySelector('#project-form');
 if (form) {
   form.hidden = false;
@@ -125,7 +99,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   const targets = [
     ...document.querySelectorAll(
-      '.section-heading h2, .project-visual img, .project-caption, .service-row h3, .about h2, .process li, .contact h2, .case-section h2',
+      '.section-heading h2, .project-caption, .about h2, .experience article, .stack dl > div, .contact h2, .contact-brief, .case-prose h2, .tools span',
     ),
   ];
   const pending = targets.filter((element) => element.getBoundingClientRect().top >= window.innerHeight);
@@ -151,4 +125,28 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     observer.disconnect();
     pending.forEach(cleanup);
   });
+}
+
+const canvas = document.querySelector('.sculpture canvas');
+if (canvas) {
+  const start = () =>
+    import('./knot.mjs')
+      .then(({ mount }) => mount(canvas, reducedMotion))
+      .catch(() => {
+        canvas.hidden = true;
+        canvas.parentElement.classList.remove('live');
+      });
+  if (reducedMotion.matches) reducedMotion.addEventListener('change', start, { once: true });
+  else if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1300 });
+  else setTimeout(start, 350);
+}
+
+for (const tile of document.querySelectorAll('.project-visual')) {
+  tile.onpointermove = (e) => {
+    if (reducedMotion.matches || e.pointerType !== 'mouse') return;
+    const rect = tile.getBoundingClientRect();
+    tile.style.setProperty('--tilt', ((e.clientX - rect.left) / rect.width - 0.5) * 18 + 'deg');
+    tile.style.setProperty('--lift', (0.5 - (e.clientY - rect.top) / rect.height) * 15 + 'deg');
+  };
+  tile.onpointerleave = () => tile.removeAttribute('style');
 }

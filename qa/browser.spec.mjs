@@ -10,7 +10,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1600, 1920]) {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     expect(overflow).toBe(false);
-    for (const section of ['#proyectos', '#servicios', '#sobre-mi', '#contacto']) {
+    for (const section of ['#proyectos', '#sobre-mi', '#contacto']) {
       await page.locator(section).scrollIntoViewIfNeeded();
     }
     const images = await page
@@ -44,7 +44,7 @@ test('Contact creates a reviewable draft and supports editing without sending re
   await page.goto('/#contacto');
   await page.getByLabel('¿Cómo te llamas?').fill('María');
   await page
-    .getByLabel('¿Qué te gustaría resolver?')
+    .getByLabel('Mensaje', { exact: true })
     .fill('Necesito una aplicación para organizar mi negocio & equipo.');
   await page.getByRole('button', { name: 'Preparar mensaje' }).click();
   await expect(page.getByRole('heading', { name: 'Tu mensaje está listo.' })).toBeFocused();
@@ -54,12 +54,12 @@ test('Contact creates a reviewable draft and supports editing without sending re
   const gmail = new URL(await page.getByRole('link', { name: 'Abrir en Gmail' }).getAttribute('href'));
   expect(gmail.searchParams.get('body')).toBe(await page.getByLabel('Mensaje preparado').inputValue());
   await expect(page.getByRole('link', { name: 'Abrir en Gmail' })).toHaveAttribute('target', '_blank');
-  await page.getByRole('button', { name: 'Editar mi idea' }).click();
-  await expect(page.getByLabel('¿Qué te gustaría resolver?')).toBeFocused();
+  await page.getByRole('button', { name: 'Editar mensaje' }).click();
+  await expect(page.getByLabel('Mensaje', { exact: true })).toBeFocused();
   await expect(page.getByLabel('¿Cómo te llamas?')).toHaveValue('María');
 });
 
-test('Mobile menu closes with Escape and the interactive diagram works by keyboard', async ({ page }) => {
+test('Mobile menu closes with Escape and the sculpture works by keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const menu = page.getByRole('button', { name: 'Menú' });
@@ -68,11 +68,16 @@ test('Mobile menu closes with Escape and the interactive diagram works by keyboa
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(menu).toBeFocused();
-  const integration = page.getByRole('button', { name: 'Integración', exact: true });
-  await integration.focus();
+  const spin = page.getByRole('button', { name: 'Girar figura' });
+  await spin.focus();
   await page.keyboard.press('Enter');
-  await expect(integration).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#blueprint-project')).toContainText('Gemini');
+  const pause = page.getByRole('button', { name: 'Pausar animación' });
+  await pause.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Reanudar animación' })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('canvas')).toBeHidden();
+  await expect(page.locator('.sculpture picture')).toHaveCSS('opacity', '1');
 });
 
 test('Reduced motion and no-JS preserve access to content and contact', async ({ browser }) => {
@@ -90,27 +95,20 @@ test('Reduced motion and no-JS preserve access to content and contact', async ({
 });
 
 for (const width of [320, 390, 768, 1024, 1280, 1600, 1920]) {
-  test(`Diagram stays above its caption in every mode at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 1000 });
-    await page.goto('/');
-    for (const mode of ['Web', 'Aplicación', 'Integración']) {
-      await page.getByRole('button', { name: mode, exact: true }).click();
-      await page.locator('.plane').evaluateAll(async (planes) => {
-        await Promise.all(
-          planes.flatMap((plane) => plane.getAnimations()).map((animation) => animation.finished),
-        );
-      });
-      const geometry = await page.locator('.blueprint').evaluate((blueprint) => {
-        const caption = blueprint.querySelector('.blueprint-caption').getBoundingClientRect();
-        const title = blueprint.querySelector('.blueprint-top').getBoundingClientRect();
-        return [...blueprint.querySelectorAll('.plane')].map((plane) => {
-          const bounds = plane.getBoundingClientRect();
-          return { aboveCaption: bounds.bottom < caption.top, belowTitle: bounds.top > title.bottom };
-        });
-      });
-      expect(geometry.every((plane) => plane.aboveCaption && plane.belowTitle)).toBe(true);
+  test(`Project deck links and navigation at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#proyectos');
+    await expect(page.locator('.project')).toHaveCount(3);
+    await expect(page.locator('#servicios,.service-faq')).toHaveCount(0);
+    for (const slug of ['viaja', 'jose-vale', 'nereida']) {
+      const link = page.locator(`.project-visual[href="/proyectos/${slug}/"]`);
+      await link.scrollIntoViewIfNeeded();
+      await expect(link).toBeInViewport();
+      await link.click({ timeout: 5000 });
+      await expect(page.locator('.case-header h1')).toBeVisible();
+      await page.locator('.back-link').click();
+      await expect(page.locator('#proyectos')).toBeVisible();
     }
-    await page.screenshot({ path: `test-results/hero-${width}.png` });
   });
 }
 
@@ -124,7 +122,7 @@ test('Contact offers manual copying when clipboard access is unavailable', async
   await page.getByRole('button', { name: 'Copiar dirección', exact: true }).click();
   await expect(page.locator('#email-copy-status')).toContainText('Selecciona Copiar');
   await page.getByLabel('¿Cómo te llamas?').fill('María');
-  await page.getByLabel('¿Qué te gustaría resolver?').fill('Necesito una web para mi negocio.');
+  await page.getByLabel('Mensaje', { exact: true }).fill('Necesito una web para mi negocio.');
   await page.getByRole('button', { name: 'Preparar mensaje' }).click();
   await page.getByRole('button', { name: 'Copiar mensaje', exact: true }).click();
   await expect(page.locator('#draft-status')).toContainText('Selecciona Copiar');
@@ -153,7 +151,7 @@ test('Contact copies the message and recipient without sending a request', async
   await expect(page.locator('#email-copy-status')).toHaveText('Dirección copiada.');
   expect(await page.evaluate(() => window.copiedContactText)).toBe('salgadodieguezaymar@gmail.com');
   await page.getByLabel('¿Cómo te llamas?').fill('María');
-  await page.getByLabel('¿Qué te gustaría resolver?').fill('Necesito una web para mi negocio.');
+  await page.getByLabel('Mensaje', { exact: true }).fill('Necesito una web para mi negocio.');
   await page.getByRole('button', { name: 'Preparar mensaje' }).click();
   await page.getByRole('button', { name: 'Copiar mensaje', exact: true }).click();
   await expect(page.locator('#draft-status')).toContainText('Mensaje copiado');

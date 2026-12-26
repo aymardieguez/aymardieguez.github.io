@@ -104,6 +104,7 @@ test('Production has no external runtime scripts and stays within transfer budge
     assert.ok(Buffer.byteLength(html) < 45000);
   }
   const jsBytes =
+    (await stat(resolve(root, 'assets/knot.mjs'))).size +
     (await stat(resolve(root, 'assets/site.mjs'))).size +
     (await stat(resolve(root, 'assets/contact.mjs'))).size;
   assert.ok(jsBytes < 14000, 'JavaScript budget: 14 KB uncompressed');

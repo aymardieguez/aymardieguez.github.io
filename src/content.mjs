@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'Aymar Salgado Dieguez',
+  name: 'Aymar Salgado Diéguez',
   email: 'salgadodieguezaymar@gmail.com',
   url: 'https://aymardieguez.github.io',
   github: 'https://github.com/aymardieguez',
@@ -14,7 +14,7 @@ export const projects = [
     discipline: 'Osteopatía',
     type: 'Web para cliente',
     category: 'Diseño y desarrollo web',
-    headline: 'Una consulta profesional. Una presencia digital a su altura.',
+    headline: 'Web de la consulta de osteopatía de José Vale en Viveiro.',
     summary: 'Una web que presenta la consulta, explica sus servicios y acerca al visitante al contacto.',
     url: 'https://josevaleosteopata.es/',
     color: 'jose',
@@ -52,7 +52,7 @@ export const projects = [
     discipline: 'Quiromasaje y bienestar',
     type: 'Web para cliente',
     category: 'Diseño y desarrollo web',
-    headline: 'De conocer un servicio a dar el primer paso.',
+    headline: 'Catálogo de masajes con contacto directo por WhatsApp.',
     summary:
       'Una presencia cercana para descubrir los masajes, consultar sus detalles y contactar por WhatsApp.',
     url: 'https://nereidaquiromasajista.es/',
@@ -90,7 +90,7 @@ export const projects = [
     discipline: 'Planificación de viajes con IA',
     type: 'Proyecto final · DAW',
     category: 'Aplicación web e integración de IA',
-    headline: 'Un viaje empieza con preferencias. La aplicación las convierte en un itinerario.',
+    headline: 'Planificador de viajes con Vue, Laravel y Gemini.',
     summary:
       'Una aplicación completa que conecta preferencias de viaje, generación con Gemini y gestión de itinerarios.',
     url: 'https://github.com/aymardieguez/viaja-tfc',
@@ -135,35 +135,4 @@ export const projects = [
       'Una aplicación de proyecto final con autenticación, creación y gestión de itinerarios, administración y exportación. El código está disponible en GitHub.',
     galleryCaption: 'Pantalla de bienvenida de VIAJA, con acceso al registro y al inicio de sesión.',
   },
-];
-
-export const services = [
-  [
-    '01',
-    'Tu negocio necesita una buena web.',
-    'Web profesional y landing pages',
-    'Una presencia clara para explicar qué haces, presentar tus servicios y facilitar que te contacten.',
-    'jose-vale',
-  ],
-  [
-    '02',
-    'Tu idea necesita funcionar.',
-    'Aplicaciones web',
-    'Interfaces, cuentas de usuario, bases de datos y lógica de negocio para construir una aplicación con un propósito concreto.',
-    'viaja',
-  ],
-  [
-    '03',
-    'Tu proceso necesita una herramienta.',
-    'Software a medida',
-    'Paneles y herramientas internas adaptados a una necesidad. Empezamos por definir qué debe resolver la primera versión.',
-    'viaja',
-  ],
-  [
-    '04',
-    'Tus herramientas necesitan conectarse.',
-    'APIs e inteligencia artificial',
-    'Integraciones y funcionalidades de IA cuando aporten una utilidad concreta, como la generación de itinerarios en VIAJA.',
-    'viaja',
-  ],
 ];

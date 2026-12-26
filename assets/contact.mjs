@@ -7,10 +7,10 @@ export function createDraft({ name, kind, message }, email) {
     .replace(/[\r\n]+/g, ' ');
   const cleanMessage = String(message ?? '').trim();
   if (!cleanName || cleanName.length > 80 || cleanMessage.length < 15 || cleanMessage.length > 1500) {
-    throw new Error('Completa tu nombre y describe el proyecto entre 15 y 1500 caracteres.');
+    throw new Error('Completa tu nombre y escribe un mensaje de entre 15 y 1500 caracteres.');
   }
-  const subject = `Proyecto: ${cleanKind}`;
-  const body = `Hola Aymar,\n\nSoy ${cleanName}. Me gustaría hablar contigo sobre ${cleanKind.toLowerCase()}.\n\n${cleanMessage}\n\nGracias,\n${cleanName}`;
+  const subject = `Contacto · ${cleanKind}`;
+  const body = `Hola Aymar,\n\nSoy ${cleanName}.\n\n${cleanMessage}\n\nGracias,\n${cleanName}`;
   return {
     subject,
     body,
