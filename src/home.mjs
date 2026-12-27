@@ -23,12 +23,18 @@ function work() {
       'HTML · CSS · JavaScript',
     ],
   ];
-  return `<section id="proyectos" class="work shell section-space"><div class="section-heading"><div><p class="eyebrow"><span>01 /</span> Código y diseño</p><h2>Proyectos destacados</h2></div>${link(profile.github, 'Más en GitHub')}</div>
+  return `<section id="proyectos" class="work shell section-space"><div class="section-heading"><div><p class="eyebrow"><span>04 /</span> Código y diseño</p><h2>Proyectos destacados</h2></div>${link(profile.github, 'Más en GitHub')}</div>
  <div class="deck">${cards.map(([project, type, copy, tech], i) => `<article class="project ${project.color}"><div class="project-caption"><p class="eyebrow">0${i + 1} / ${type}</p><h3>${project.name}</h3><p>${copy}</p><p class="tech">${tech}</p>${link(projectPath(project.slug), 'Ver proyecto')}</div><a class="project-visual" aria-label="Explorar ${project.name}" href="${projectPath(project.slug)}"><div class="browser-frame"><div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${project.name}</span>${arrow}</div>${projectImage(project, { sizes: '(max-width:760px) 90vw, 52vw' })}</div></a></article>`).join('')}</div></section>`;
 }
 
 function about() {
-  return `<section id="sobre-mi" class="about shell section-space"><p class="eyebrow"><span>03 /</span> Trayectoria</p><div class="about-grid"><div><h2>Sobre mí</h2><p class="about-intro">Pasé de desarrollar aplicaciones web a estudiar cómo funcionan los modelos de inteligencia artificial.</p><p>Me gradué en Desarrollo de Aplicaciones Web en el IES Fernando Wirtz. Actualmente estudio el Grado en Inteligencia Artificial en la Universidade da Coruña y compagino mi formación con proyectos de desarrollo.</p><p>Lo que más me interesa es el backend. En VIAJA, por ejemplo, tuve que decidir cómo validar la respuesta de Gemini, guardar cada día del viaje en MySQL y gestionar los errores de la API.</p>${link(profile.github, 'Explorar mi código')}</div><div id="experiencia" class="experience"><p class="eyebrow">Experiencia y formación</p><article><span class="experience-marker"></span><p class="small-label">Prácticas profesionales · Finalizadas</p><h3>Indra / Minsait</h3><p class="role">Software Analyst & Developer</p><p>Participación en el análisis, diseño y desarrollo de soluciones de software durante mis prácticas profesionales.</p></article><article><p class="small-label">Actualmente</p><h3>Inteligencia Artificial</h3><p>Grado · Universidade da Coruña</p></article><article><p class="small-label">Formación completada</p><h3>Desarrollo de Aplicaciones Web</h3><p>IES Fernando Wirtz</p></article></div></div></section>`;
+  return `<section class="path shell" id="sobre-mi">
+ <div id="experiencia"><p class="eyebrow"><span>02 /</span> Trayectoria</p><h2>Experiencia</h2>
+ <article><span class="stamp" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 12v4"/></svg></span><div><h3>Indra / Minsait</h3><p class="position">Software Analyst &amp; Developer</p><p class="meta">Prácticas · A Coruña</p><p>Participé en el análisis y desarrollo de una aplicación para el sector energético. Trabajé tanto en la interfaz como en el backend durante dos periodos de prácticas.</p></div></article></div>
+ <div id="formacion"><p class="eyebrow"><span>03 /</span> Estudios</p><h2>Formación</h2>
+ <article><span class="stamp" aria-hidden="true">UDC</span><div><h3>Grado en Inteligencia Artificial</h3><p class="position">Universidade da Coruña</p><p class="meta">2026 — Actualidad</p></div></article>
+ <article><span class="stamp" aria-hidden="true">&lt;/&gt;</span><div><h3>Desarrollo de Aplicaciones Web</h3><p class="position">IES Fernando Wirtz · Ciclo superior</p><p class="meta">2024 — 2026</p></div></article></div>
+ </section>`;
 }
 const groups = [
   [
@@ -51,23 +57,22 @@ const groups = [
   ],
 ];
 function technologies() {
-  return `<section class="skills shell section-space" id="habilidades"><div class="section-heading"><div><p class="eyebrow"><span>02 /</span> Desarrollo</p><h2>Tecnologías</h2></div></div>${groups.map(([group, items]) => `<div class="skill-row"><h3>${group}</h3><ul>${items.map(([name, id], i) => `<li style="--i:${i}">${icon(id)}${name}</li>`).join('')}</ul></div>`).join('')}</section>`;
+  return `<section class="skills shell section-space" id="habilidades"><div class="section-heading"><div><p class="eyebrow"><span>05 /</span> Desarrollo</p><h2>Tecnologías</h2></div></div>${groups.map(([group, items]) => `<div class="skill-row"><h3>${group}</h3><ul>${items.map(([name, id], i) => `<li style="--i:${i}">${icon(id)}${name}</li>`).join('')}</ul></div>`).join('')}</section>`;
 }
 export function home() {
-  return `<section id="inicio" class="hero shell"><div class="hero-copy"><p class="status"><span class="status-dot"></span>A Coruña · Galicia</p>
-  <h1><b>Aymar</b> <span>Salgado.</span></h1>
-  <p class="hero-description">Desarrollador full stack y estudiante de <strong>Inteligencia Artificial</strong> en la UDC. Me interesan el backend, los datos y la IA aplicada.</p>
-  <div class="hero-actions">${link('#proyectos', 'Ver proyectos', 'button primary')}${socials()}</div></div>
-  <div class="sculpture"><picture><source media="(max-width: 600px)" srcset="/assets/knot-small.webp"><img src="/assets/knot.webp" srcset="/assets/knot-small.webp 600w, /assets/knot.webp 1000w" sizes="(max-width:760px) 68vw, (max-width:1450px) 36vw, 525px" alt="Nudo tridimensional violeta" width="1000" height="968" fetchpriority="high"></picture><canvas aria-hidden="true" hidden></canvas></div></section>
-  <a class="tools shell" href="#habilidades" aria-label="Ver todas las tecnologías">${[
-    ['Java', 'openjdk'],
-    ['JavaScript', 'javascript'],
-    ['Vue.js', 'vuedotjs'],
-    ['Laravel', 'laravel'],
-    ['MySQL', 'mysql'],
-    ['PHP', 'php'],
-  ]
-    .map(([label, id]) => `<span>${icon(id)}${label}</span>`)
-    .join('')}</a>
-  ${work()}${technologies()}${about()}`;
+  return `<section id="inicio" class="hero shell">
+ <div class="hero-copy">
+ <p class="job"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.6" d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"/></svg>Desarrollador full stack</p>
+ <h1><b>Aymar</b> <span>Salgado</span> <b>Diéguez</b></h1>
+ <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>A Coruña, Galicia <i></i> IA · UDC</p>
+ <div class="hero-actions">${link('#proyectos', 'Ver proyectos', 'button primary')}${socials()}</div>
+ </div>
+ <div class="profile-art">
+ <button type="button" class="portrait" aria-label="Sobre Aymar Salgado Diéguez" aria-expanded="false" aria-controls="bio">
+ <span class="disc"><span class="front"><img src="/assets/aymar.webp" alt="Aymar Salgado Diéguez" width="840" height="1120" fetchpriority="high"></span>
+ <span class="back" id="bio"><strong>¡Hola! Soy Aymar.</strong><span>Estudio IA en la UDC. En VIAJA uní desarrollo web e IA para crear itinerarios de viaje personalizados.</span></span></span></button>
+ <span class="hint" aria-hidden="true"><span>Pasa el ratón</span><span>Toca la foto</span><svg viewBox="0 0 100 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3C8 36 42 46 48 24C51 9 25 21 43 34Q59 46 92 34M78 29L94 34L84 46"/></svg></span>
+ <div class="sculpture" aria-hidden="true"><picture><img src="/assets/knot-small.webp" alt="Nudo violeta" width="600" height="581"></picture><canvas aria-hidden="true" hidden></canvas></div>
+ </div></section>
+ ${about()}${work()}${technologies()}`;
 }

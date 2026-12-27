@@ -30,7 +30,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   const targets = [
     ...document.querySelectorAll(
-      '.section-heading h2, .project-caption, .about h2, .experience article, .skill-row, .case-prose h2, .tools span',
+      '.section-heading h2, .project-caption, .path h2, .path article, .skill-row, .case-prose h2, .tools span',
     ),
   ];
   const pending = targets.filter((element) => element.getBoundingClientRect().top >= window.innerHeight);
@@ -80,4 +80,47 @@ for (const tile of document.querySelectorAll('.project-visual')) {
     tile.style.setProperty('--lift', (0.5 - (e.clientY - rect.top) / rect.height) * 15 + 'deg');
   };
   tile.onpointerleave = () => tile.removeAttribute('style');
+}
+
+const portrait = document.querySelector('.portrait');
+if (portrait) {
+  const show = (open) => portrait.setAttribute('aria-expanded', String(open));
+  const toggle = () => show(portrait.getAttribute('aria-expanded') !== 'true');
+  portrait.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') show(true);
+  });
+  portrait.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') show(false);
+  });
+  portrait.addEventListener('click', (e) => (e.pointerType === 'mouse' ? show(true) : toggle()));
+  portrait.addEventListener('blur', () => show(false));
+  portrait.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') show(false);
+  });
+  const links = [...navigation.querySelectorAll('[data-section]')];
+  const sections = links.map((a) => document.getElementById(a.dataset.section));
+  let current;
+  function update() {
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    const next = atEnd
+      ? links.at(-1)
+      : links[
+          sections.findLastIndex(
+            (section) =>
+              (section.id !== 'formacion' ||
+                window.innerWidth <= 760 ||
+                window.location.hash === '#formacion') &&
+              section.getBoundingClientRect().top <= window.innerHeight * 0.36,
+          )
+        ] || links[0];
+    if (current !== next) {
+      current?.removeAttribute('aria-current');
+      next.setAttribute('aria-current', 'location');
+      current = next;
+    }
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('hashchange', update);
 }

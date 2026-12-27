@@ -142,3 +142,18 @@ for (const width of [390, 1280]) {
     await expect(page.locator('.project').first()).toHaveCSS('animation-name', 'none');
   });
 }
+
+test('Portrait opens on touch and keyboard and closes with Escape', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 320, height: 680 } });
+  await page.goto('/');
+  const portrait = page.locator('.portrait');
+  await portrait.tap();
+  await expect(portrait).toHaveAttribute('aria-expanded', 'true');
+  await portrait.tap();
+  await expect(portrait).toHaveAttribute('aria-expanded', 'false');
+  await portrait.press('Enter');
+  await expect(portrait).toHaveAttribute('aria-expanded', 'true');
+  await portrait.press('Escape');
+  await expect(portrait).toHaveAttribute('aria-expanded', 'false');
+  await page.close();
+});

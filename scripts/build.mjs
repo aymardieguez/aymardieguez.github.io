@@ -102,6 +102,8 @@ for (const path of [
   'projects',
   'site.mjs',
   'icons.svg',
+  'fonts',
+  'aymar.webp',
   'social.jpg',
   'knot.webp',
   'knot-small.webp',
