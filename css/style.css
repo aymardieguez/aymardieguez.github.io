@@ -1868,15 +1868,13 @@ img.motion-enter {
   -webkit-backface-visibility: hidden;
 }
 .front {
-  background: linear-gradient(145deg, #ede5ff, #ad8aff);
+  background: white;
   isolation: isolate;
 }
 .front img {
   position: absolute;
   width: 100%;
   top: -5%;
-  filter: grayscale(1) contrast(1.09);
-  mix-blend-mode: multiply;
 }
 .back {
   background: linear-gradient(135deg, #d9caff, #a282ff);
@@ -1893,30 +1891,6 @@ img.motion-enter {
   font:
     700 2em/1 Caveat,
     cursive;
-}
-.hint {
-  position: absolute;
-  left: -23%;
-  top: 0;
-  transform: rotate(-11deg);
-  color: #cab5ff;
-  font:
-    700 clamp(20px, 2.1vw, 32px)/1 Caveat,
-    cursive;
-  pointer-events: none;
-  transition: opacity 0.25s;
-}
-.hint svg {
-  display: block;
-  width: 60%;
-  margin: 7px 0 0 46%;
-  rotate: 15deg;
-}
-.hint span + span {
-  display: none;
-}
-.portrait[aria-expanded='true'] + .hint {
-  opacity: 0;
 }
 .profile-art .sculpture {
   position: absolute;
@@ -2006,10 +1980,6 @@ img.motion-enter {
   .hero {
     min-height: 0;
   }
-  .hint {
-    top: -12%;
-    left: -17%;
-  }
   .profile-art {
     width: 92%;
   }
@@ -2037,21 +2007,6 @@ img.motion-enter {
   .profile-art {
     width: min(78%, 340px);
     margin-left: 7%;
-  }
-  .hint {
-    left: -15%;
-    top: -9%;
-  }
-  .hint span:first-child {
-    display: none;
-  }
-  .hint span + span {
-    display: inline;
-  }
-  .hint svg {
-    width: 50%;
-    margin: 2px 0 0 30%;
-    rotate: 35deg;
   }
   .back {
     font-size: clamp(12px, 3.45vw, 16px);
@@ -2083,14 +2038,6 @@ img.motion-enter {
     gap: 10px 24px;
   }
 }
-@media (hover: none) {
-  .hint span:first-child {
-    display: none;
-  }
-  .hint span + span {
-    display: inline;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .job svg {
     animation: wheel 16s linear infinite;
@@ -2098,18 +2045,6 @@ img.motion-enter {
   @keyframes wheel {
     to {
       transform: rotate(360deg);
-    }
-  }
-  .hint svg path {
-    stroke-dasharray: 190;
-    animation: ink 1.25s 0.5s both;
-  }
-  @keyframes ink {
-    from {
-      stroke-dashoffset: 190;
-    }
-    to {
-      stroke-dashoffset: 0;
     }
   }
   .hero h1 span {
@@ -2125,5 +2060,42 @@ img.motion-enter {
   }
   .site-header a[aria-current]::after {
     animation: signature 0.32s both;
+  }
+}
+.bio-label {
+  position: absolute;
+  bottom: 7%;
+  left: 5%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border: 1px solid #ffffff36;
+  background: #17151e;
+  color: white;
+  font:
+    500 clamp(12px, 1vw, 15px) Inter,
+    sans-serif;
+  border-radius: 32px;
+  box-shadow: 0 6px 22px #09071138;
+  transition: background 0.25s;
+}
+.bio-label:after {
+  content: '+';
+  font: 400 18px/1 Inter;
+  color: #c6aaff;
+  transition: transform 0.35s;
+}
+.portrait[aria-expanded='true'] .bio-label:after {
+  transform: rotate(45deg);
+}
+.portrait:hover .bio-label {
+  background: #302841;
+}
+@media (max-width: 760px) {
+  .bio-label {
+    bottom: 1%;
+    left: 0;
+    padding: 8px 12px;
   }
 }

@@ -70,8 +70,7 @@ export function home() {
  <div class="profile-art">
  <button type="button" class="portrait" aria-label="Sobre Aymar Salgado Diéguez" aria-expanded="false" aria-controls="bio">
  <span class="disc"><span class="front"><img src="/assets/aymar.webp" alt="Aymar Salgado Diéguez" width="840" height="1120" fetchpriority="high"></span>
- <span class="back" id="bio"><strong>¡Hola! Soy Aymar.</strong><span>Estudio IA en la UDC. En VIAJA uní desarrollo web e IA para crear itinerarios de viaje personalizados.</span></span></span></button>
- <span class="hint" aria-hidden="true"><span>Pasa el ratón</span><span>Toca la foto</span><svg viewBox="0 0 100 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3C8 36 42 46 48 24C51 9 25 21 43 34Q59 46 92 34M78 29L94 34L84 46"/></svg></span>
+ <span class="back" id="bio"><strong>¡Hola! Soy Aymar.</strong><span>Estudio IA en la UDC. En VIAJA uní desarrollo web e IA para crear itinerarios de viaje personalizados.</span></span></span><span class="bio-label">Sobre mí</span></button>
  <div class="sculpture" aria-hidden="true"><picture><img src="/assets/knot-small.webp" alt="Nudo violeta" width="600" height="581"></picture><canvas aria-hidden="true" hidden></canvas></div>
  </div></section>
  ${about()}${work()}${technologies()}`;

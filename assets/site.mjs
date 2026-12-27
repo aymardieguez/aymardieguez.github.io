@@ -84,15 +84,12 @@ for (const tile of document.querySelectorAll('.project-visual')) {
 
 const portrait = document.querySelector('.portrait');
 if (portrait) {
-  const show = (open) => portrait.setAttribute('aria-expanded', String(open));
+  const show = (open) => {
+    portrait.setAttribute('aria-expanded', String(open));
+    portrait.querySelector('.bio-label').textContent = open ? 'Ver foto' : 'Sobre mí';
+  };
   const toggle = () => show(portrait.getAttribute('aria-expanded') !== 'true');
-  portrait.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'mouse') show(true);
-  });
-  portrait.addEventListener('pointerleave', (e) => {
-    if (e.pointerType === 'mouse') show(false);
-  });
-  portrait.addEventListener('click', (e) => (e.pointerType === 'mouse' ? show(true) : toggle()));
+  portrait.addEventListener('click', toggle);
   portrait.addEventListener('blur', () => show(false));
   portrait.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') show(false);
