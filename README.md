@@ -9,7 +9,7 @@ Portfolio de desarrollo web y software, orientado a presentar trabajo real y fac
 ## Contenido
 
 - Presentación, proyectos, formación y experiencia profesional.
-- Casos de estudio de José Vale, Nereida Soria y VIAJA, con capturas reales.
+- Casos de estudio de AETHDE, VIAJA, José Vale y Nereida Soria, con capturas reales.
 - Enlaces directos al correo, LinkedIn y GitHub.
 - Páginas estáticas con metadata propia, datos estructurados, sitemap, robots y 404.
 

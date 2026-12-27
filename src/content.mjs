@@ -9,6 +9,49 @@ export const profile = {
 // Spanish content is kept separate from templates for a future, authored English edition.
 export const projects = [
   {
+    slug: 'aethde',
+    name: 'AETHDE',
+    discipline: 'Asociación Española de Terapeutas Holísticos y Disciplinas Espirituales',
+    type: 'Web para cliente · Diciembre 2026',
+    category: 'Desarrollo web y gestión de trámites',
+    headline: 'Plataforma institucional con directorio, solicitudes y verificación de acreditaciones.',
+    summary:
+      'Desarrollo de una web institucional en WordPress con un tema personalizado, formularios de tramitación, directorio público y herramientas de gestión para el equipo de la asociación.',
+    url: 'https://asociacionholistica.com/',
+    color: 'aethde',
+    imageHeight: 760,
+    imageAlt:
+      'Página de inicio publicada de AETHDE, con su logotipo, navegación institucional y fotografía de una cueva iluminada',
+    context:
+      'Proyecto freelance para AETHDE, una asociación de ámbito nacional. El encargo abarca tanto la presencia pública como las herramientas que necesita el equipo para gestionar sus trámites desde WordPress.',
+    need: 'Organizar los contenidos institucionales, facilitar las solicitudes de profesionales y escuelas y ofrecer una forma de consultar perfiles y verificar acreditaciones.',
+    solution:
+      'Desarrollé un tema a medida para WordPress con diseño responsive, formularios propios en PHP, catálogo de disciplinas, directorio público y herramientas de administración integradas en el gestor de contenidos.',
+    details: [
+      [
+        'Arquitectura de contenidos',
+        'El tema presenta las disciplinas, los servicios y la información institucional con una identidad editorial de tonos cálidos. El equipo puede editar textos, imágenes y documentos desde WordPress.',
+      ],
+      [
+        'Solicitudes y gestión interna',
+        'Implementé siete tipos de trámites con validación de formularios, registro privado de solicitudes, estados de tramitación y avisos por correo electrónico.',
+      ],
+      [
+        'Directorio y verificación',
+        'El directorio permite filtrar fichas por tipo de perfil, especialidad y ubicación. El sistema de acreditaciones contempla identificadores, fechas de vigencia y consulta pública mediante códigos QR.',
+      ],
+      [
+        'Publicación y mantenimiento',
+        'Configuré el despliegue en IONOS, el dominio HTTPS, el correo de los formularios, las copias de seguridad y Search Console. El proyecto incluye documentación de uso para el equipo de la asociación.',
+      ],
+    ],
+    stack: ['WordPress', 'PHP', 'JavaScript', 'HTML', 'CSS', 'IONOS'],
+    stackNote: '',
+    result:
+      'La web se publicó en diciembre de 2026. Reúne contenidos institucionales, solicitudes, catálogo de disciplinas y consulta de acreditaciones bajo una misma identidad visual.',
+    galleryCaption: 'Captura real de la página de inicio de AETHDE, publicada en asociacionholistica.com.',
+  },
+  {
     slug: 'jose-vale',
     name: 'José Vale',
     discipline: 'Osteopatía',

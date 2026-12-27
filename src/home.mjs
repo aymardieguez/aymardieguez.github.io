@@ -2,8 +2,14 @@ import { profile, projects } from './content.mjs';
 import { arrow, icon, socials, link, projectImage, projectPath } from './components.mjs';
 
 function work() {
-  const [jose, nereida, viaja] = projects;
+  const [aethde, jose, nereida, viaja] = projects;
   const cards = [
+    [
+      aethde,
+      'Web institucional · WordPress',
+      'Desarrollé un tema a medida para una asociación nacional, con formularios de tramitación, directorio, gestión de acreditaciones y verificación mediante QR.',
+      'WordPress · PHP · JavaScript · IONOS',
+    ],
     [
       viaja,
       'Aplicación full stack · IA',

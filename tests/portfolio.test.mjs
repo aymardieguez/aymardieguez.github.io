@@ -39,7 +39,7 @@ test('HTML helper escapes text and attribute delimiters', () => {
 
 test('Every page is indexable HTML with unique metadata, one main and one h1', async () => {
   const titles = new Set();
-  assert.equal(pages.length, 6);
+  assert.equal(pages.length, 7);
   for (const path of pages) {
     const html = await readFile(path, 'utf8');
     assert.match(html, /<html lang="es">/);
@@ -100,4 +100,14 @@ test('Production has no external runtime scripts and stays within transfer budge
       (await stat(resolve(root, 'assets/projects', image))).size < 250000,
       `Image too large: ${image}`,
     );
+});
+
+test('AETHDE is featured and links to the published institutional site', async () => {
+  const home = await readFile(resolve(root, 'index.html'), 'utf8');
+  const project = await readFile(resolve(root, 'proyectos/aethde/index.html'), 'utf8');
+  const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
+  assert.match(home, /href="\/proyectos\/aethde\/"/);
+  assert.match(project, /href="https:\/\/asociacionholistica\.com\/"/);
+  assert.match(project, /WordPress/);
+  assert.match(sitemap, /\/proyectos\/aethde\//);
 });

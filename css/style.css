@@ -290,6 +290,9 @@ a:hover {
   isolation: isolate;
   transition: background 0.3s;
 }
+.aethde {
+  background: #3b3028;
+}
 .jose {
   background: #272838;
 }
@@ -1426,6 +1429,9 @@ img.motion-enter {
   .site-header {
     view-transition-name: masthead;
   }
+  .aethde .browser-frame {
+    view-transition-name: aethde;
+  }
   .viaja .browser-frame {
     view-transition-name: viaja;
   }
@@ -1526,6 +1532,9 @@ img.motion-enter {
       }
       .project:nth-child(3) {
         top: 148px;
+      }
+      .project:nth-child(4) {
+        top: 167px;
       }
       .project:focus-within {
         z-index: 1;

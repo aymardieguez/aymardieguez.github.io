@@ -23,7 +23,7 @@ export const link = (href, label, className = 'text-link') =>
 export const projectPath = (slug) => `/proyectos/${slug}/`;
 
 export function projectImage(project, { eager = false, sizes = '(max-width: 760px) 92vw, 70vw' } = {}) {
-  return `<img src="/assets/projects/${project.slug}-1440.webp" srcset="/assets/projects/${project.slug}-720.webp 720w, /assets/projects/${project.slug}-1440.webp 1440w" sizes="${sizes}" width="1440" height="${project.slug === 'viaja' ? 701 : project.slug === 'jose-vale' ? 713 : 717}" alt="${escapeHtml(project.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img src="/assets/projects/${project.slug}-1440.webp" srcset="/assets/projects/${project.slug}-720.webp 720w, /assets/projects/${project.slug}-1440.webp 1440w" sizes="${sizes}" width="1440" height="${project.imageHeight ?? (project.slug === 'viaja' ? 701 : project.slug === 'jose-vale' ? 713 : 717)}" alt="${escapeHtml(project.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 export const icon = (id) =>

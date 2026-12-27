@@ -25,7 +25,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1600, 1920]) {
   });
 }
 
-for (const slug of ['jose-vale', 'nereida', 'viaja']) {
+for (const slug of ['aethde', 'jose-vale', 'nereida', 'viaja']) {
   test(`Direct project URL and mobile layout: ${slug}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/proyectos/${slug}/`);
@@ -87,9 +87,9 @@ for (const width of [320, 390, 768, 1024, 1280, 1600, 1920]) {
   test(`Project deck links and navigation at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/#proyectos');
-    await expect(page.locator('.project')).toHaveCount(3);
+    await expect(page.locator('.project')).toHaveCount(4);
     await expect(page.locator('#servicios,.service-faq')).toHaveCount(0);
-    for (const slug of ['viaja', 'jose-vale', 'nereida']) {
+    for (const slug of ['aethde', 'viaja', 'jose-vale', 'nereida']) {
       const link = page.locator(`.project-visual[href="/proyectos/${slug}/"]`);
       await link.scrollIntoViewIfNeeded();
       await expect(link).toBeInViewport();
